@@ -19,8 +19,8 @@ async function main() {
     eventName: 'Coffee & Code Edition 2',
     amountKes: 2000,
     mpesaChannelLabel: 'Send Money',
-    mpesaTillOrPaybill: '0723995078',
-    scheduleNote: '4th July'
+    mpesaTillOrPaybill: '+254 723 995078',
+    scheduleNote: '5th December'
   };
 
   await prisma.eventSettings.upsert({

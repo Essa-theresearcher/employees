@@ -18,9 +18,9 @@ VALUES (
   'Coffee & Code Edition 2',
   2000,
   'Send Money',
-  '0723995078',
+  '+254 723 995078',
   'Use your full name',
-  '4th July',
+  '5th December',
   NOW()
 )
 ON CONFLICT ("singletonKey") DO UPDATE SET

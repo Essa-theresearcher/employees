@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { app } from './app.js';
 import { env } from './config/env.js';
+import { ensureEditionSetup } from './lib/ensureEdition.js';
 import { prisma } from './prisma.js';
 
 function prismaConnectHint(e: unknown): string {
@@ -34,6 +35,9 @@ async function main() {
     await prisma.$connect();
     // eslint-disable-next-line no-console
     console.log('Prisma: database connection OK');
+    await ensureEditionSetup(process.env.DATABASE_URL ?? env.databaseUrl);
+    // eslint-disable-next-line no-console
+    console.log('Edition 2 event details and contribution options are in place.');
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error(`Prisma: failed to connect — ${prismaConnectHint(e)}`, e);

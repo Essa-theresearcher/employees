@@ -1,5 +1,10 @@
 import { prisma } from '../prisma.js';
-import { normalizeEventAmountKes, normalizeEventName, normalizeEventScheduleNote } from '../lib/eventDetails.js';
+import {
+  normalizeEventAmountKes,
+  normalizeEventName,
+  normalizeEventScheduleNote,
+  normalizeMpesaNumber
+} from '../lib/eventDetails.js';
 import { isEventDayUnlocked } from '../lib/eventDay.js';
 import { AppError } from '../utils/AppError.js';
 
@@ -37,7 +42,7 @@ export async function getEventPhase(): Promise<EventPhaseDto> {
     eventName: normalizeEventName(event.eventName),
     amountKes: normalizeEventAmountKes(event.amountKes),
     mpesaChannelLabel: event.mpesaChannelLabel,
-    mpesaTillOrPaybill: event.mpesaTillOrPaybill,
+    mpesaTillOrPaybill: normalizeMpesaNumber(event.mpesaTillOrPaybill),
     accountReferenceHint: event.accountReferenceHint,
     scheduleNote: normalizeEventScheduleNote(event.scheduleNote),
     checkInClosed,

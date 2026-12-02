@@ -5,6 +5,8 @@ UPDATE "EventSettings"
 SET
   "eventName" = 'Coffee & Code Edition 2',
   "amountKes" = 2000,
-  "scheduleNote" = '4th July',
+  "scheduleNote" = '5th December',
+  "mpesaTillOrPaybill" = '+254 723 995078',
+  "mpesaChannelLabel" = 'Send Money',
   "updatedAt" = NOW()
 WHERE "singletonKey" = 1;

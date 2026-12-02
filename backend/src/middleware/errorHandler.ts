@@ -29,11 +29,15 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   if (err instanceof Prisma.PrismaClientInitializationError) {
     // eslint-disable-next-line no-console
     console.error(err);
+    const detail = err.message
+      .replace(/(postgres(?:ql)?:\/\/)[^@\s/]+@/gi, '$1***@')
+      .split('\n')[0]
+      .slice(0, 240);
     return res.status(503).json({
       success: false,
       message:
         'Database connection failed. On Render + Supabase, ensure DATABASE_URL is correct and often includes ?sslmode=require (see Supabase connection string).',
-      ...(exposeServerErrors ? { detail: err.message } : {})
+      detail
     });
   }
 

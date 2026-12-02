@@ -2,7 +2,12 @@ import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AttendeePortal } from '../components/AttendeePortal';
 import { ApiError, apiGet, apiPostMultipart } from '../lib/api';
-import { normalizeEventAmountKes, normalizeEventName, normalizeEventScheduleNote } from '../lib/eventDetails';
+import {
+  normalizeEventAmountKes,
+  normalizeEventName,
+  normalizeEventScheduleNote,
+  normalizeMpesaNumber
+} from '../lib/eventDetails';
 import { CONTRIBUTION_OPTIONS } from '../lib/labels';
 import { previousCoffeeCodeWinners } from '../lib/previousWinners';
 
@@ -28,7 +33,7 @@ export function RegisterPage() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [contributionFocus, setContributionFocus] = useState('OPEN_TO_ANY_ROLE');
+  const [contributionFocus, setContributionFocus] = useState('');
   const [skillLevel, setSkillLevel] = useState('BEGINNER');
   const [paymentMethod, setPaymentMethod] = useState('MPESA');
   const [mpesaCode, setMpesaCode] = useState('');
@@ -72,6 +77,11 @@ export function RegisterPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+
+    if (!contributionFocus) {
+      setError('Tap what you would like to contribute during the event.');
+      return;
+    }
 
     if (!agree) {
       setError('Please confirm you understand badge verification.');
@@ -204,17 +214,15 @@ export function RegisterPage() {
                     {normalizeEventScheduleNote(event?.scheduleNote)}
                   </dd>
                 </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">{event?.mpesaChannelLabel || 'Send Money'}</dt>
+                  <dd className="font-semibold text-brand-900">{normalizeMpesaNumber(event?.mpesaTillOrPaybill)}</dd>
+                </div>
                 {event && (
-                  <>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-slate-500">{event.mpesaChannelLabel}</dt>
-                      <dd className="font-semibold text-brand-900">{event.mpesaTillOrPaybill}</dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-slate-500">Account reference</dt>
-                      <dd className="font-semibold text-coffee-700">{event.accountReferenceHint}</dd>
-                    </div>
-                  </>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-slate-500">Account reference</dt>
+                    <dd className="font-semibold text-coffee-700">{event.accountReferenceHint}</dd>
+                  </div>
                 )}
               </dl>
               {!loading && !event && eventLoadError && (
@@ -265,7 +273,7 @@ export function RegisterPage() {
                 <legend className="text-sm font-medium text-slate-800">
                   What would you like to contribute during the event?
                 </legend>
-                <p className="text-xs text-slate-500">Tap one option — we use this for team formation later.</p>
+                <p className="text-xs text-slate-500">Tap one option. We use this for team formation later.</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {CONTRIBUTION_OPTIONS.map((opt) => {
                     const selected = contributionFocus === opt.value;
@@ -316,7 +324,6 @@ export function RegisterPage() {
                 >
                   <option value="MPESA">M-Pesa</option>
                   <option value="CASH">Cash</option>
-                  <option value="BANK">Bank</option>
                 </select>
               </label>
 

@@ -10,12 +10,18 @@ export const contributionFocusSchema = z.enum([
   'CONTENT_SOCIAL_MEDIA',
   'PROJECT_MANAGEMENT',
   'BEGINNER_LEARNING',
-  'OPEN_TO_ANY_ROLE'
+  'OPEN_TO_ANY_ROLE',
+  'DEVELOPER',
+  'STUDENT',
+  'ENTREPRENEUR',
+  'TECH_SALES',
+  'MARKETING',
+  'CURIOUS'
 ]);
 
 export const skillLevelSchema = z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']);
 
-export const paymentMethodSchema = z.enum(['MPESA', 'CASH', 'BANK']);
+export const paymentMethodSchema = z.enum(['MPESA', 'CASH']);
 
 export const registrationBodySchema = z
   .object({
