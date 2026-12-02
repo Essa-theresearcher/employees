@@ -49,7 +49,7 @@ export function AdminLayout() {
             </button>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-700">Admin Control Room</p>
-              <p className="text-sm font-bold text-slate-900">Coffee &amp; Code</p>
+              <p className="text-sm font-bold text-slate-900">Edition 2 · 5 December 2026</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

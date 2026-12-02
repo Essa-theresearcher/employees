@@ -20,7 +20,7 @@ VALUES (
   'Send Money',
   '+254 723 995078',
   'Use your full name',
-  '5th December',
+  '5 December 2026',
   NOW()
 )
 ON CONFLICT ("singletonKey") DO UPDATE SET

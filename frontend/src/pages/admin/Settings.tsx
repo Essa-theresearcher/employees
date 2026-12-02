@@ -1,5 +1,6 @@
 import { type FormEvent, useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AdminEditions } from '../../components/AdminEditions';
 import { apiGet, apiPatchJson, apiPostJson, ApiError } from '../../lib/api';
 import { clearAdminToken, getAdminToken } from '../../lib/auth';
 import { EVENT_UNLOCK_LABEL } from '../../lib/eventDay';
@@ -135,9 +136,11 @@ export function AdminSettingsPage() {
       <div>
         <h1 className="text-2xl font-bold text-brand-900">Event settings</h1>
         <p className="text-sm text-slate-600">
-          Public values shown on the registration page. Event levels unlock on {EVENT_UNLOCK_LABEL}.
+          Coffee &amp; Code 1 is closed. Edition 2 is open for registration. Event levels unlock on {EVENT_UNLOCK_LABEL}.
         </p>
       </div>
+
+      <AdminEditions />
 
       {error && <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
       {success && (
@@ -186,7 +189,7 @@ export function AdminSettingsPage() {
           <input
             value={scheduleNote}
             onChange={(e) => setScheduleNote(e.target.value)}
-            placeholder="e.g. 4th July"
+            placeholder="e.g. 5 December 2026"
             className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-brand-500/30 focus:ring-4"
           />
         </label>

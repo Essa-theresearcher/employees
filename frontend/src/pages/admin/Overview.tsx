@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AdminEditions } from '../../components/AdminEditions';
 import { apiGet, ApiError } from '../../lib/api';
 import { clearAdminToken, getAdminToken } from '../../lib/auth';
 
@@ -97,8 +98,10 @@ export function AdminOverviewPage() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Admin Control Room</p>
         <h1 className="text-2xl font-bold text-brand-900">Overview</h1>
-        <p className="text-sm text-slate-600">{metrics?.eventName ?? 'Coffee & Code'}</p>
+        <p className="text-sm text-slate-600">Coffee &amp; Code 1 is closed. Edition 2 registration is open.</p>
       </div>
+
+      <AdminEditions />
 
       {error && <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 

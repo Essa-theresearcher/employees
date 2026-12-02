@@ -43,6 +43,8 @@ export async function ensureEditionSetup(databaseUrl: string): Promise<void> {
            "scheduleNote" = $3,
            "mpesaTillOrPaybill" = $4,
            "mpesaChannelLabel" = 'Send Money',
+           "checkInClosed" = false,
+           "teamsPublished" = false,
            "updatedAt" = NOW()
        WHERE "singletonKey" = 1`,
       [CURRENT_EVENT_NAME, CURRENT_EVENT_AMOUNT_KES, CURRENT_EVENT_SCHEDULE_NOTE, CURRENT_MPESA_NUMBER]

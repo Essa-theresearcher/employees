@@ -20,7 +20,7 @@ async function main() {
     amountKes: 2000,
     mpesaChannelLabel: 'Send Money',
     mpesaTillOrPaybill: '+254 723 995078',
-    scheduleNote: '5th December'
+    scheduleNote: '5 December 2026'
   };
 
   await prisma.eventSettings.upsert({

@@ -34,7 +34,7 @@ export async function getEventPhase(): Promise<EventPhaseDto> {
     prisma.team.count()
   ]);
 
-  const teamsPublished = event.teamsPublished || teamCount > 0;
+  const teamsPublished = event.teamsPublished;
   const checkInClosed = event.checkInClosed;
   const eventDayUnlocked = isEventDayUnlocked();
 

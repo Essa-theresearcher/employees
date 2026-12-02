@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react';
+import { AdminEditions } from '../../components/AdminEditions';
 import { apiDelete, apiGet, apiPatchJson, apiPostJson, ApiError } from '../../lib/api';
 import { clearAdminToken, getAdminToken } from '../../lib/auth';
 import { EVENT_UNLOCK_LABEL } from '../../lib/eventDay';
@@ -287,7 +288,7 @@ export function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-brand-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-600">{metrics?.eventName ?? event?.eventName ?? 'Coffee & Code'}</p>
+          <p className="mt-1 text-sm text-slate-600">Coffee &amp; Code 1 is closed. Edition 2 is open.</p>
         </div>
         <button
           type="button"
@@ -297,6 +298,8 @@ export function AdminDashboard() {
           Log out
         </button>
       </div>
+
+      <AdminEditions />
 
       {error && <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
@@ -762,7 +765,7 @@ export function AdminDashboard() {
             <input
               value={scheduleNote}
               onChange={(e) => setScheduleNote(e.target.value)}
-              placeholder="e.g. 4th July"
+              placeholder="e.g. 5 December 2026"
               className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-brand-500/30 focus:ring-4"
             />
           </label>

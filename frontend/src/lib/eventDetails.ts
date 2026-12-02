@@ -1,6 +1,6 @@
 export const CURRENT_EVENT_NAME = 'Coffee & Code Edition 2';
 export const CURRENT_EVENT_AMOUNT_KES = 2000;
-export const CURRENT_EVENT_SCHEDULE_NOTE = '5th December';
+export const CURRENT_EVENT_SCHEDULE_NOTE = '5 December 2026';
 export const CURRENT_MPESA_NUMBER = '+254 723 995078';
 
 const PREVIOUS_EVENT_AMOUNTS_KES = new Set([1000, 2500]);
@@ -9,7 +9,8 @@ const PREVIOUS_SCHEDULE_NOTES = new Set([
   'Please arrive from 4:30 PM onward.',
   '4th July',
   '4 July',
-  '4 July 2026'
+  '4 July 2026',
+  '5th December'
 ]);
 const PREVIOUS_MPESA_NUMBERS = new Set([
   '0723995078',
