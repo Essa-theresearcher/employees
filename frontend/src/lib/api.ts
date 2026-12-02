@@ -103,10 +103,39 @@ function extractErrorMessage(res: Response, payload: unknown): string {
   return statusFallbackMessage(res.status);
 }
 
+const REQUEST_TIMEOUT_MS = 12_000;
+
 async function doFetch(url: string, init?: RequestInit): Promise<Response> {
+  const callerSignal = init?.signal;
+  const timeoutController = new AbortController();
+  let timedOut = false;
+
+  const onCallerAbort = () => {
+    timeoutController.abort();
+  };
+
+  if (callerSignal) {
+    callerSignal.addEventListener('abort', onCallerAbort, { once: true });
+  }
+
+  // A caller that already aborted owns the failure. Otherwise stop a hung socket after 12s.
+  const timeoutId = callerSignal?.aborted
+    ? undefined
+    : setTimeout(() => {
+        timedOut = true;
+        timeoutController.abort();
+      }, REQUEST_TIMEOUT_MS);
+
+  if (callerSignal?.aborted) {
+    timeoutController.abort();
+  }
+
   try {
-    return await fetch(url, init);
+    return await fetch(url, { ...init, signal: timeoutController.signal });
   } catch (e) {
+    if (timedOut && !callerSignal?.aborted) {
+      throw new ApiError('The registration server did not respond. Try again in a minute.', 0, e);
+    }
     if (!(e instanceof TypeError)) {
       throw new ApiError('Request could not be sent.', 0, e);
     }
@@ -122,6 +151,9 @@ async function doFetch(url: string, init?: RequestInit): Promise<Response> {
       '• Offline or DNS: confirm the Render service is up (open the same URL in a new tab).'
     );
     throw new ApiError(parts.join(' '), 0, e);
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
+    callerSignal?.removeEventListener('abort', onCallerAbort);
   }
 }
 

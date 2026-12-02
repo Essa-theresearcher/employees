@@ -5,7 +5,13 @@ import { getAdminToken } from '../lib/auth';
 import { useEventPhase } from '../lib/useEventPhase';
 
 function isAlwaysPublicPath(pathname: string, search: string): boolean {
-  if (pathname === '/register' || pathname === '/thanks' || pathname === '/contact' || pathname === '/levels') {
+  if (
+    pathname === '/' ||
+    pathname === '/register' ||
+    pathname === '/thanks' ||
+    pathname === '/contact' ||
+    pathname === '/levels'
+  ) {
     return true;
   }
   const id = new URLSearchParams(search).get('id')?.trim();

@@ -17,16 +17,7 @@ function prismaConnectHint(e: unknown): string {
 }
 
 async function main() {
-  try {
-    await prisma.$connect();
-    // eslint-disable-next-line no-console
-    console.log('Prisma: database connection OK');
-  } catch (e) {
-    // eslint-disable-next-line no-console
-    console.error(`Prisma: failed to connect — ${prismaConnectHint(e)}`, e);
-    process.exit(1);
-  }
-
+  // Accept HTTP before the database answers. A slow or dead Postgres must not block the port.
   app.listen(env.port, () => {
     // eslint-disable-next-line no-console
     console.log(`API listening on port ${env.port}`);
@@ -38,6 +29,15 @@ async function main() {
       );
     }
   });
+
+  try {
+    await prisma.$connect();
+    // eslint-disable-next-line no-console
+    console.log('Prisma: database connection OK');
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error(`Prisma: failed to connect — ${prismaConnectHint(e)}`, e);
+  }
 }
 
 void main();
