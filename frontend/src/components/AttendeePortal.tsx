@@ -87,7 +87,7 @@ export function AttendeePortal({ registrationId }: Props) {
             to="/"
             className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700 hover:text-brand-900"
           >
-            ← Coffee &amp; Code
+            ← Coffee &amp; Code Edition 2
           </Link>
           <button
             type="button"
@@ -101,7 +101,7 @@ export function AttendeePortal({ registrationId }: Props) {
 
         <div className="rounded-3xl border border-brand-100 bg-white p-8 shadow-soft">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-900">Your attendee page</p>
-          <h2 className="mt-1 text-2xl font-bold text-brand-900">Coffee &amp; Code</h2>
+          <h2 className="mt-1 text-2xl font-bold text-brand-900">Coffee &amp; Code Edition 2</h2>
           <p className="mt-2 text-sm text-slate-600">
             Bookmark this page. After check-in at the door, open it once on this device to unlock teams, Q&amp;A, polls, and the leaderboard.
           </p>

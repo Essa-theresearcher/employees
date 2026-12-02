@@ -58,7 +58,7 @@ model Admin {
 model EventSettings {
   id                   String   @id @default(uuid())
   singletonKey         Int      @unique @default(1)
-  eventName            String   @default("Coffee & Code")
+  eventName            String   @default("Coffee & Code Edition 2")
   amountKes            Decimal  @db.Decimal(12, 2)
   /// Label shown above the number (e.g. "Send Money", "Till number").
   mpesaChannelLabel    String   @default("Send Money")

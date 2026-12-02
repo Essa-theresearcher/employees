@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const BadgePreview = forwardRef<HTMLDivElement, Props>(function BadgePreview(
-  { attendeeName, badgeId, contributionLabel, qrValue, eventTitle = 'Coffee & Code' },
+  { attendeeName, badgeId, contributionLabel, qrValue, eventTitle = 'Coffee & Code Edition 2' },
   ref
 ) {
   return (

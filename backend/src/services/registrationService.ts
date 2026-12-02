@@ -3,7 +3,7 @@ import { prisma } from '../prisma.js';
 import { AppError } from '../utils/AppError.js';
 import { allocateNextBadgeId } from './badgeSerial.js';
 import { env } from '../config/env.js';
-import { normalizeEventAmountKes } from '../lib/eventDetails.js';
+import { normalizeEventAmountKes, normalizeEventName } from '../lib/eventDetails.js';
 
 /** Badge QR → /register?id=…; built from PUBLIC_APP_URL (+ optional PUBLIC_APP_BASE_PATH for GitHub Pages). */
 export function buildBadgeQrTargetUrl(registrationId: string): string {
@@ -96,7 +96,7 @@ export async function verifyBadgePublic(badgeId: string) {
       valid: false as const,
       badgeId,
       status: 'Invalid' as const,
-      eventName: event?.eventName ?? 'Coffee & Code'
+      eventName: normalizeEventName(event?.eventName)
     };
   }
 
@@ -104,7 +104,7 @@ export async function verifyBadgePublic(badgeId: string) {
     valid: true as const,
     badgeId: badge.badgeId,
     name: badge.registration.fullName,
-    eventName: event?.eventName ?? 'Coffee & Code',
+    eventName: normalizeEventName(event?.eventName),
     status: 'Verified' as const,
     contributionFocus: badge.registration.contributionFocus
   };

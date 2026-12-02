@@ -2,7 +2,7 @@ import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AttendeePortal } from '../components/AttendeePortal';
 import { ApiError, apiGet, apiPostMultipart } from '../lib/api';
-import { normalizeEventAmountKes, normalizeEventScheduleNote } from '../lib/eventDetails';
+import { normalizeEventAmountKes, normalizeEventName, normalizeEventScheduleNote } from '../lib/eventDetails';
 import { CONTRIBUTION_OPTIONS } from '../lib/labels';
 import { previousCoffeeCodeWinners } from '../lib/previousWinners';
 
@@ -126,14 +126,13 @@ export function RegisterPage() {
         <div className="flex-1 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/70 px-4 py-2 text-xs font-semibold text-brand-900 shadow-sm backdrop-blur">
             <span className="rounded-full bg-brand-900 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-              Invite-only calm
+              Registration open
             </span>
-            A premium morning for builders who ship.
+            Edition 2 · Ksh 2,000
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl">Coffee &amp; Code</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl">Coffee &amp; Code Edition 2</h1>
           <p className="max-w-xl text-lg text-slate-600">
-            Register in minutes, confirm your payment, and receive a verified attendee badge after our team reviews your
-            submission. Honest, human verification — no API theater.
+            Registration is open. Pay Ksh 2,000, send your M-Pesa details, and receive a verified attendee badge after our team reviews your submission.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-coffee-100 bg-white p-5 shadow-soft">
@@ -188,34 +187,36 @@ export function RegisterPage() {
             <div className="mb-6 rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-white p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-900">Payment instructions</p>
               {loading && <p className="mt-2 text-sm text-slate-600">Loading event details…</p>}
-              {!loading && event && (
-                <dl className="mt-3 space-y-2 text-sm text-slate-700">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Event</dt>
-                    <dd className="font-semibold text-brand-900">{event.eventName}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Amount</dt>
-                    <dd className="font-semibold text-brand-900">
-                      Ksh {normalizeEventAmountKes(event.amountKes).toLocaleString()}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Time</dt>
-                    <dd className="text-right font-semibold text-brand-900">
-                      {normalizeEventScheduleNote(event.scheduleNote)}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">{event.mpesaChannelLabel}</dt>
-                    <dd className="font-semibold text-brand-900">{event.mpesaTillOrPaybill}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Account reference</dt>
-                    <dd className="font-semibold text-coffee-700">{event.accountReferenceHint}</dd>
-                  </div>
-                </dl>
-              )}
+              <dl className="mt-3 space-y-2 text-sm text-slate-700">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Event</dt>
+                  <dd className="font-semibold text-brand-900">{normalizeEventName(event?.eventName)}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Amount</dt>
+                  <dd className="font-semibold text-brand-900">
+                    Ksh {normalizeEventAmountKes(event?.amountKes).toLocaleString()}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Time</dt>
+                  <dd className="text-right font-semibold text-brand-900">
+                    {normalizeEventScheduleNote(event?.scheduleNote)}
+                  </dd>
+                </div>
+                {event && (
+                  <>
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-slate-500">{event.mpesaChannelLabel}</dt>
+                      <dd className="font-semibold text-brand-900">{event.mpesaTillOrPaybill}</dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-slate-500">Account reference</dt>
+                      <dd className="font-semibold text-coffee-700">{event.accountReferenceHint}</dd>
+                    </div>
+                  </>
+                )}
+              </dl>
               {!loading && !event && eventLoadError && (
                 <p className="mt-2 text-sm text-red-600">{eventLoadError}</p>
               )}
@@ -372,7 +373,7 @@ export function RegisterPage() {
 
               <button
                 type="submit"
-                disabled={submitting || loading}
+                disabled={submitting}
                 className="w-full rounded-2xl bg-brand-900 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-900/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? 'Submitting…' : 'Submit registration'}

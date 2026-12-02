@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS "Admin" (
 CREATE TABLE IF NOT EXISTS "EventSettings" (
     "id" TEXT NOT NULL,
     "singletonKey" INTEGER NOT NULL DEFAULT 1,
-    "eventName" TEXT NOT NULL DEFAULT 'Coffee & Code',
+    "eventName" TEXT NOT NULL DEFAULT 'Coffee & Code Edition 2',
     "amountKes" DECIMAL(12,2) NOT NULL,
     "mpesaChannelLabel" TEXT NOT NULL DEFAULT 'Send Money',
     "mpesaTillOrPaybill" TEXT NOT NULL,
@@ -313,8 +313,8 @@ INSERT INTO "EventSettings" (
 VALUES (
   gen_random_uuid()::text,
   1,
-  'Coffee & Code',
-  2500,
+  'Coffee & Code Edition 2',
+  2000,
   'Send Money',
   '0723995078',
   'Use your full name',

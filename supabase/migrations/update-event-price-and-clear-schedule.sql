@@ -3,7 +3,8 @@
 
 UPDATE "EventSettings"
 SET
-  "amountKes" = 2500,
+  "eventName" = 'Coffee & Code Edition 2',
+  "amountKes" = 2000,
   "scheduleNote" = '4th July',
   "updatedAt" = NOW()
 WHERE "singletonKey" = 1;

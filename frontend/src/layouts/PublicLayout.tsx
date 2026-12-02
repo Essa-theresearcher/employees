@@ -32,7 +32,7 @@ export function PublicLayout() {
             <span className="rounded-2xl bg-brand-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
               Attendee
             </span>
-            <span className="text-base font-bold text-brand-900 sm:text-lg">Coffee &amp; Code</span>
+            <span className="text-base font-bold text-brand-900 sm:text-lg">Coffee &amp; Code Edition 2</span>
           </Link>
 
           <nav className="hidden flex-wrap items-center gap-1 md:flex">

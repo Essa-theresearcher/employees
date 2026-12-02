@@ -16,7 +16,8 @@ async function main() {
   });
 
   const eventDefaults = {
-    amountKes: 2500,
+    eventName: 'Coffee & Code Edition 2',
+    amountKes: 2000,
     mpesaChannelLabel: 'Send Money',
     mpesaTillOrPaybill: '0723995078',
     scheduleNote: '4th July'
@@ -27,7 +28,6 @@ async function main() {
     update: eventDefaults,
     create: {
       singletonKey: 1,
-      eventName: 'Coffee & Code',
       accountReferenceHint: 'Use your full name',
       ...eventDefaults
     }

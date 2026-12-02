@@ -1,8 +1,9 @@
 import { prisma } from '../prisma.js';
+import { normalizeEventAmountKes, normalizeEventName } from '../lib/eventDetails.js';
 
 export async function getDashboardMetrics() {
   const event = await prisma.eventSettings.findUnique({ where: { singletonKey: 1 } });
-  const amount = event?.amountKes ? Number(event.amountKes) : 0;
+  const amount = normalizeEventAmountKes(event?.amountKes);
 
   const [totalRegistered, pending, verified, rejected] = await Promise.all([
     prisma.registration.count(),
@@ -23,6 +24,6 @@ export async function getDashboardMetrics() {
     totalExpectedRevenue: expectedRevenue,
     totalVerifiedRevenue: verifiedRevenue,
     ticketAmountKes: amount,
-    eventName: event?.eventName ?? 'Coffee & Code'
+    eventName: normalizeEventName(event?.eventName)
   };
 }

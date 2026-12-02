@@ -15,8 +15,8 @@ INSERT INTO "EventSettings" (
 VALUES (
   gen_random_uuid()::text,
   1,
-  'Coffee & Code',
-  2500,
+  'Coffee & Code Edition 2',
+  2000,
   'Send Money',
   '0723995078',
   'Use your full name',
